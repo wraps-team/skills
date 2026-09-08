@@ -1,0 +1,11 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "wraps-mcp",
+  "description": "Live tools for a deployed Wraps stack: read send history and delivery events, check domain and DKIM status, inspect the SES suppression list, estimate cost, and optionally send. Requires AWS credentials and a deployed stack.",
+  "version": "1.0.0",
+  "author": { "name": "Wraps", "url": "https://wraps.dev" },
+  "homepage": "https://www.npmjs.com/package/@wraps.dev/mcp",
+  "repository": "https://github.com/wraps-team/skills",
+  "license": "MIT",
+  "keywords": ["email", "aws", "ses", "mcp", "observability"]
+}

@@ -1,16 +1,25 @@
 # Wraps.dev Skills
 
-Agent skills for building with [Wraps.dev](https://wraps.dev) — modern email and SMS infrastructure for AWS.
+Agent skills for [Wraps.dev](https://wraps.dev) — email and SMS that send through your own AWS account.
 
-## Installation
+## Install
+
+In Claude Code, add the marketplace once, then install the skills plugin:
+
+```bash
+/plugin marketplace add wraps-team/skills
+/plugin install wraps@wraps
+```
+
+That installs all eight skills below. They cost about 500 tokens of context per session; each skill only loads in full when the agent actually uses it.
+
+For other agents, or to pick skills individually:
 
 ```bash
 npx add-skill wraps-team/skills
 ```
 
-This installs all available skills. You'll be prompted to select which ones to add.
-
-## Available Skills
+## Skills
 
 | Skill | Description |
 |-------|-------------|
@@ -23,29 +32,28 @@ This installs all available skills. You'll be prompted to select which ones to a
 | [wraps-quickstart](./skills/wraps-quickstart) | Zero-to-sending setup guide, adapts to your framework and hosting |
 | [email-content-guide](./skills/email-content-guide) | Email content best practices for inbox placement and spam avoidance |
 
-## What are Skills?
+The last three rows are vendor-neutral. They are about SES and about email, and they work whether or not you use Wraps.
 
-Skills are structured instructions that help AI coding agents work more effectively with specific libraries and frameworks. They provide:
+## MCP server (optional)
 
-- **Accurate patterns** — Real code examples from the actual SDK
-- **Best practices** — Patterns that prevent common mistakes
-- **Current documentation** — Always up-to-date with the latest API
+The skills teach an agent how to build. The `wraps-mcp` plugin lets it read your actual account: send history, delivery events, domain and DKIM status, the SES suppression list.
 
-## Usage with Claude Code
+```bash
+/plugin install wraps-mcp@wraps
+```
 
-Once installed, skills are automatically available to Claude Code. The agent will use them when working on relevant tasks.
+It is a separate install because it needs more than the skills do. You need AWS credentials in your shell and a deployed Wraps stack, and the server exits at startup if it cannot find an AWS region. Install it after `wraps email deploy`, not before. See [plugins/mcp](./plugins/mcp) for the full setup.
 
-Example prompts:
+## Example prompts
+
 - "Send a welcome email using Wraps"
 - "Set up email infrastructure with the Wraps CLI"
 - "Send an OTP via SMS"
 - "Check my SES configuration with AWS CLI"
-- "Help me improve email deliverability"
 - "My emails are bouncing, help me diagnose"
 - "Set up Wraps for my Next.js app"
 - "Write a welcome email that won't hit spam"
 - "Create a cart recovery workflow"
-- "Build an onboarding email sequence"
 
 ## Links
 
@@ -53,6 +61,7 @@ Example prompts:
 - [@wraps.dev/email](https://www.npmjs.com/package/@wraps.dev/email) — Email SDK
 - [@wraps.dev/sms](https://www.npmjs.com/package/@wraps.dev/sms) — SMS SDK
 - [@wraps.dev/cli](https://www.npmjs.com/package/@wraps.dev/cli) — CLI
+- [@wraps.dev/mcp](https://www.npmjs.com/package/@wraps.dev/mcp) — MCP server
 - [GitHub](https://github.com/wraps-team/wraps) — Source code
 
 ## License

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "wraps",
+  "description": "Agent skills and tools for Wraps: email and SMS that send through your own AWS account",
+  "owner": {
+    "name": "Wraps",
+    "url": "https://wraps.dev"
+  },
+  "plugins": [
+    {
+      "name": "wraps",
+      "source": "./",
+      "description": "Skills for building email and SMS on AWS with Wraps: the TypeScript SDKs, the CLI, the workflow DSL, plus vendor-neutral SES deliverability, troubleshooting, and email content guidance.",
+      "author": { "name": "Wraps", "url": "https://wraps.dev" },
+      "homepage": "https://wraps.dev",
+      "repository": "https://github.com/wraps-team/skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["email", "sms", "aws", "ses", "deliverability", "typescript"]
+    },
+    {
+      "name": "wraps-mcp",
+      "source": "./plugins/mcp",
+      "description": "Live tools for a deployed Wraps stack: read send history and delivery events, check domain and DKIM status, inspect the SES suppression list, estimate cost, and optionally send. Requires AWS credentials and a deployed stack.",
+      "author": { "name": "Wraps", "url": "https://wraps.dev" },
+      "homepage": "https://www.npmjs.com/package/@wraps.dev/mcp",
+      "repository": "https://github.com/wraps-team/skills",
+      "license": "MIT",
+      "category": "monitoring",
+      "keywords": ["email", "aws", "ses", "mcp", "observability"]
+    }
+  ]
+}
