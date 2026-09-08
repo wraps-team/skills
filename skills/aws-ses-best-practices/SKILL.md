@@ -116,13 +116,16 @@ New SES accounts have limited sending reputation. Warm up gradually.
 ### Handling Bounces with Wraps
 
 ```typescript
-// Wraps CLI sets up automatic bounce handling via SNS → Lambda → DynamoDB
-// Query bounced addresses:
+// Wraps CLI sets up automatic bounce handling via EventBridge → SQS → Lambda → DynamoDB
+// Query bounced addresses (schema shown is illustrative — the real table's
+// key is messageId/sentAt with an accountId-sentAt-index GSI, not pk/sk;
+// verify the actual query shape in packages/cli/src/infrastructure/resources/dynamodb.ts
+// before copying this example):
 import { DynamoDBClient, QueryCommand } from '@aws-sdk/client-dynamodb';
 
 const client = new DynamoDBClient({});
 const bounces = await client.send(new QueryCommand({
-  TableName: 'wraps-email-events',
+  TableName: 'wraps-email-history',
   KeyConditionExpression: 'pk = :pk',
   ExpressionAttributeValues: {
     ':pk': { S: 'BOUNCE#hard' },

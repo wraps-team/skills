@@ -309,8 +309,9 @@ All resources created by Wraps use consistent naming:
 | Resource | Name Pattern |
 |----------|--------------|
 | SES Configuration Set | `wraps-email-tracking` |
-| DynamoDB Table | `wraps-email-events` |
-| Lambda Functions | `wraps-email-processor` |
+| DynamoDB Table | `wraps-email-history` |
+| SQS Queue (+ DLQ) | `wraps-email-events` (`wraps-email-events-dlq`) |
+| Lambda Functions | `wraps-email-event-processor` |
 | IAM Roles | `wraps-email-*` |
 | CloudWatch Alarms | `wraps-email-*` |
 

@@ -1,6 +1,6 @@
-# Wraps.dev Skills Repository
+# Skills Repository
 
-This repository contains agent skills for the Wraps.dev platform.
+This repository contains agent skills for Claude Code across all projects.
 
 ## Repository Structure
 
@@ -11,7 +11,7 @@ skills/
 ├── wraps-cli/                # @wraps.dev/cli deployment patterns
 ├── aws-ses-best-practices/   # Email deliverability guidelines
 ├── ses-troubleshoot/         # Interactive SES deliverability troubleshooting
-├── wraps-workflows/           # Workflow automation DSL
+├── wraps-workflows/          # Workflow automation DSL
 ├── wraps-quickstart/         # Zero-to-sending setup guide
 └── email-content-guide/      # Email content best practices for inbox placement
 ```
