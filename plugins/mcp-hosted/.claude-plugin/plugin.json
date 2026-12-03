@@ -1,0 +1,11 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "wraps-mcp-hosted",
+  "description": "Your Wraps account in Claude Code, with nothing to install: contacts, templates, broadcasts, segments, topics, workflows, events, brand kits and inbound email, over the hosted MCP endpoint. Needs a Wraps API key, no AWS credentials.",
+  "version": "1.0.0",
+  "author": { "name": "Wraps", "url": "https://wraps.dev" },
+  "homepage": "https://wraps.dev/docs/mcp-reference#hosted-mcp",
+  "repository": "https://github.com/wraps-team/skills",
+  "license": "MIT",
+  "keywords": ["email", "mcp", "contacts", "broadcasts", "templates"]
+}
