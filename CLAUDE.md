@@ -7,7 +7,7 @@ plain skills directory for `npx add-skill`.
 
 ```
 .claude-plugin/
-├── marketplace.json          # catalog: lists both plugins
+├── marketplace.json          # catalog: lists the three plugins
 └── plugin.json               # manifest for the `wraps` plugin (source: "./")
 skills/                       # the 8 skills, loaded by the `wraps` plugin
 ├── wraps-email/              # @wraps.dev/email SDK patterns
@@ -19,18 +19,25 @@ skills/                       # the 8 skills, loaded by the `wraps` plugin
 ├── ses-troubleshoot/         # interactive SES deliverability troubleshooting
 └── email-content-guide/      # email content best practices for inbox placement
 plugins/
-└── mcp/                      # the `wraps-mcp` plugin
+├── mcp/                      # the `wraps-mcp` plugin (local SES tools)
+│   ├── .claude-plugin/plugin.json
+│   ├── .mcp.json             # registers @wraps.dev/mcp over stdio
+│   └── README.md
+└── mcp-hosted/               # the `wraps-mcp-hosted` plugin (hosted account tools)
     ├── .claude-plugin/plugin.json
-    ├── .mcp.json             # registers @wraps.dev/mcp over stdio
+    ├── .mcp.json             # registers https://api.wraps.dev/mcp over http, key from WRAPS_API_KEY
     └── README.md
 ```
 
-## Two plugins, on purpose
+## Three plugins, on purpose
 
-`wraps` is skills only, so it works for everyone with no setup. `wraps-mcp` needs AWS
-credentials and a deployed stack, and the server exits at startup without a region. Keeping
-them separate means someone who installs the skills to read docs never sees a failed MCP
-server. Do not merge them.
+`wraps` is skills only, so it works for everyone with no setup. `wraps-mcp` is the local
+SES server: it needs AWS credentials and a deployed stack, and exits at startup without a
+region. `wraps-mcp-hosted` connects the hosted endpoint `https://api.wraps.dev/mcp` over
+http with a Wraps API key (`Authorization: Bearer ${WRAPS_API_KEY}`), no AWS credentials.
+Its tools are the API-backed ones, none of the SES tools. Keeping them separate means
+someone who installs the skills to read docs never sees a failed MCP server, and the two
+servers (`wraps` and `wraps-hosted`) can run side by side. Do not merge them.
 
 ## Layout constraints
 
@@ -61,7 +68,8 @@ to bump. Users receive an update only when that string changes, so bump it on ev
 
 ```bash
 claude plugin validate .                  # marketplace + the root plugin
-claude plugin validate ./plugins/mcp      # the MCP plugin
+claude plugin validate ./plugins/mcp      # the local MCP plugin
+claude plugin validate ./plugins/mcp-hosted  # the hosted MCP plugin
 ```
 
 To test locally before pushing, add the marketplace by absolute path. A bare `.` is

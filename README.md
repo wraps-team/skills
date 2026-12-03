@@ -36,13 +36,23 @@ The last three rows are vendor-neutral. They are about SES and about email, and 
 
 ## MCP server (optional)
 
-The skills teach an agent how to build. The `wraps-mcp` plugin lets it read your actual account: send history, delivery events, domain and DKIM status, the SES suppression list.
+The skills teach an agent how to build. Two separate plugins let it work with your actual account.
+
+`wraps-mcp` is the local SES plugin. It reads send history, delivery events, domain and DKIM status and the SES suppression list.
 
 ```bash
 /plugin install wraps-mcp@wraps
 ```
 
-It is a separate install because it needs more than the skills do. You need AWS credentials in your shell and a deployed Wraps stack, and the server exits at startup if it cannot find an AWS region. Install it after `wraps email deploy`, not before. See [plugins/mcp](./plugins/mcp) for the full setup.
+It needs more than the skills do. You need AWS credentials in your shell and a deployed Wraps stack, and the server exits at startup if it cannot find an AWS region. Install it after `wraps email deploy`, not before. See [plugins/mcp](./plugins/mcp) for the full setup.
+
+`wraps-mcp-hosted` connects `https://api.wraps.dev/mcp`, the hosted server for your Wraps account: contacts, templates, broadcasts, workflows and more. It needs a Wraps API key in `WRAPS_API_KEY` and no AWS credentials.
+
+```bash
+/plugin install wraps-mcp-hosted@wraps
+```
+
+See [plugins/mcp-hosted](./plugins/mcp-hosted).
 
 ## Example prompts
 

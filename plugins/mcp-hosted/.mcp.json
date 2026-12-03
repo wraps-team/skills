@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "wraps-hosted": {
+      "type": "http",
+      "url": "https://api.wraps.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${WRAPS_API_KEY}"
+      }
+    }
+  }
+}
