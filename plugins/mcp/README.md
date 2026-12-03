@@ -33,11 +33,11 @@ Install this after your stack is deployed, not before.
 
 ## Hosted account tools
 
-Contacts, templates, broadcasts, segments, topics, workflows and the rest of the Wraps API tools are not in this plugin's default tool set. They come from the hosted server through [`wraps-mcp-hosted`](../mcp-hosted), with a Wraps API key and no AWS credentials. The local server also registers them when `WRAPS_API_KEY` is set in your shell.
+Contacts, templates, broadcasts, segments, topics, workflows and the rest of the Wraps API tools are not in this plugin's default tool set. They come from the hosted server through [`wraps-mcp-hosted`](../mcp-hosted), with a Wraps API key and no AWS credentials. The local server also registers them when it finds a Wraps credential: `WRAPS_API_KEY` in your shell, or a `wraps auth login` session.
 
 ## Sending
 
-`send_email` is off by default. To turn it on, set `WRAPS_WRITE_ENABLED=true` and `WRAPS_FROM_EMAIL` in your shell before starting Claude Code. Everything else is read-only.
+`send_email` is off by default. To turn it on, set `WRAPS_WRITE_ENABLED=true` and `WRAPS_FROM_EMAIL` in your shell before starting Claude Code. `WRAPS_WRITE_ENABLED=true` also turns on the API write tools when the server registers them. Without it, every tool is read-only.
 
 ## Pairing with the skills
 

@@ -6,8 +6,15 @@ For the SES tools that run on your machine against your own AWS account, install
 
 ## Install
 
+In your shell, before you start Claude Code:
+
 ```bash
 export WRAPS_API_KEY=wraps_...
+```
+
+In Claude Code:
+
+```
 /plugin marketplace add wraps-team/skills
 /plugin install wraps-mcp-hosted@wraps
 ```

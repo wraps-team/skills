@@ -7,7 +7,7 @@ plain skills directory for `npx add-skill`.
 
 ```
 .claude-plugin/
-├── marketplace.json          # catalog: lists both plugins
+├── marketplace.json          # catalog: lists the three plugins
 └── plugin.json               # manifest for the `wraps` plugin (source: "./")
 skills/                       # the 8 skills, loaded by the `wraps` plugin
 ├── wraps-email/              # @wraps.dev/email SDK patterns
